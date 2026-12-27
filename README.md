@@ -1,10 +1,51 @@
-# Care-Route
-An AI-powered clinic appointment intake and routing system using Python, Stream lit, ML, Firebase Auth, Cloud Fire store which gives an explanation for prioritization of the patient’s request but also allows for human intervention.
 
-**CareRoute AI – Intelligent Clinic Appointment Routing System**
+# CareRoute AI — Synthetic Clinic Intake & Routing Prototype
 
-This is an AI powered clinic appointment management and patient-routing system to make the process of taking in appointments easier for the clinic staff to prioritise. Machine Learning and pre-defined health care policy is used to sort the appointment into categories like routine, same-day-human review and emergency.
+A classroom prototype for administrative appointment routing. It uses synthetic records only and does not diagnose or recommend treatment.
 
-It is built using **Python, Streamlit, Firebase Authentication, Cloud Firestore**. There are separate interfaces for patients and the staff. The system has logins, takes in appointments and sorts them into appropriate categories giving reasons why. If required the staff can then look at this and change the decision made by the AI.
+## Features
+- Intake form for fictional appointment requests
+- Policy-first routing rules
+- Optional TF-IDF + Logistic Regression classifier
+- Reasons shown for every suggestion
+- Human staff review and route override
+- Override reason capture and SQLite audit history
+- Synthetic-data evaluation panel
+- Unit tests for safety and routing behavior
 
-The idea behind the project is to improve the clinics workflow by reducing the need to manually sort through all the requests and making the whole process quicker and more organised. This is a prototype and therefore uses dummy data.
+## Setup (Windows PowerShell)
+
+```powershell
+cd path\to\careroute_ai
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python generate_data.py
+python train_model.py
+python -m unittest discover -s tests -v
+streamlit run app.py
+```
+
+If PowerShell blocks activation, you can run without activating the environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe generate_data.py
+.\.venv\Scripts\python.exe train_model.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\streamlit.exe run app.py
+```
+
+Open the local URL printed by Streamlit, normally `http://localhost:8501`.
+
+## Safety
+- Emergency keyword rules run before ML predictions.
+- If emergency indicators match, the interface tells the user to contact local emergency services immediately.
+- Unclear requests fall back to clarification or human review.
+- Staff can override routing and record a reason.
+- Do not enter real patient data.
+- Synthetic test metrics are not evidence of real-world clinical performance.
+
+## Important limitations
+The phrase lists are demonstration-only and are not a clinically approved triage policy. They can miss emergencies or flag benign language. Do not use for real patient care or deploy without qualified clinical, legal, privacy, security, and accessibility review.
